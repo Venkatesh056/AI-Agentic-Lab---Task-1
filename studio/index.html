@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101513">
+<title>LLM Workflow Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="topbar"><nav class="nav-shell" aria-label="Main navigation">
+	<span class="nav-context">LOCAL LLM <b>/</b> WORKFLOW LAB</span>
+	<button id="model" class="model-badge" type="button" title="View model details">Connecting…</button>
+</nav></header>
+<main class="page-shell">
+	<section class="hero">
+		<div class="hero-copy">
+			<div class="eyebrow"><span class="live-dot"></span> LOCAL INFERENCE</div>
+			<h1>Explore LLM<br><em>workflows.</em></h1>
+			<p>Run the same prompt through different patterns and inspect how each one works.</p>
+		</div>
+	</section>
+
+	<div class="bench-layout">
+		<section class="workbench" aria-labelledby="workflow-heading">
+			<div class="section-top"><div><div class="section-index">WORKFLOWS</div><h2 id="workflow-heading">Choose a workflow</h2></div><button id="compare" class="compare-button" type="button" disabled><span aria-hidden="true">⇄</span> Compare all</button></div>
+			<div id="flows" class="flow-grid" aria-label="Available workflows"></div>
+			<form id="experiment-form" class="input-console">
+				<div class="input-heading"><label for="lesson">PROMPT</label><span>LESSON SET</span></div>
+				<div class="input-row"><select id="lesson" aria-label="Choose a lesson"></select><input id="expr" hidden aria-label="Expression" maxlength="80" value="12.5 * 4"><button id="run" type="submit"><span aria-hidden="true">↗</span> Run experiment</button></div>
+				<div id="status" class="status-line" role="status" aria-live="polite">Connecting to the local model…</div>
+			</form>
+		</section>
+
+		<aside class="notebook" aria-labelledby="notebook-heading">
+			<div class="notebook-head"><div><div class="section-index">SAVED LOCALLY</div><h2 id="notebook-heading">Run history <span id="notebook-count">00</span></h2></div><button id="clear-notebook" class="icon-button" type="button" title="Clear history" aria-label="Clear history">⌫</button></div>
+			<div id="notebook-list" class="notebook-list"></div>
+			<div class="notebook-foot"><span class="archive-dot"></span> STORED IN THIS BROWSER</div>
+		</aside>
+	</div>
+
+	<section id="results" class="results" hidden aria-live="polite">
+		<div class="results-heading"><div><div class="section-index">02 <span>/</span> RUN REPORT <b class="run-stamp" id="signature"></b></div><h2 id="title">Experiment results</h2><p id="workflow-label"></p></div><button id="save" class="export-button" type="button"><span aria-hidden="true">↓</span> Export run</button></div>
+		<div id="comparison" class="comparison-grid"></div>
+		<div class="inspect-grid">
+			<article class="inspect-panel trace-panel"><div class="panel-heading"><div><div class="section-index">TRACE / 01</div><h3>Execution trace</h3></div><small id="metrics"></small></div><div id="steps" class="steps"></div></article>
+			<article class="inspect-panel token-panel"><div class="panel-heading"><div><div class="section-index">TOKEN LENS / 02</div><h3>Next-token trail</h3></div><select aria-label="Model call" id="call"></select></div><div id="details"></div></article>
+		</div>
+	</section>
+	<footer><span>LOCAL MODEL</span><span>WORD-LEVEL GRU</span></footer>
+</main>
+<dialog><button id="close" class="icon-button" type="button" aria-label="Close dialog">×</button><div class="section-index">MODEL NOTES / 001</div><h2>Inside the model</h2><p id="info"></p><p>These are training examples. Predictions show how the model recalls them. A high token probability does not measure factual accuracy.</p><p>Python computes arithmetic separately and replaces the {value} placeholder.</p></dialog>
+</body>
+</html>
